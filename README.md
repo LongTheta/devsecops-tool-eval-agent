@@ -6,7 +6,7 @@
 
 **An AI-assisted engineering evaluation framework for tools, pipelines, and compliance-aware platform decisions.**
 
-Built with [Pydantic AI](https://ai.pydantic.dev/). Usable via API, MCP (Cursor, Claude Desktop), or Python. Supports enterprise and regulated environments.
+Built with [Pydantic AI](https://ai.pydantic.dev/). Usable via API, MCP (e.g. Claude Desktop, VS Code MCP), or Python. Supports enterprise and regulated environments.
 
 ---
 
@@ -91,11 +91,11 @@ This framework provides:
 
 | Component | Purpose |
 |-----------|---------|
-| **Tool Evaluator** | Ad-hoc adoption evaluation (Cursor skill) |
-| **Security Evaluator** | Security-focused evaluation (Cursor skill) |
-| **Pipeline Auditor** | CI/CD and GitOps pipeline audit (Cursor skill) |
-| **Compliance Control Mapper** | Map to NIST 800-53 (Cursor skill + prompt) |
-| **SBOM / Provenance Reviewer** | Supply chain posture: SBOM, attestation, signing (Cursor skill) |
+| **Tool Evaluator** | Ad-hoc adoption evaluation (agent skill) |
+| **Security Evaluator** | Security-focused evaluation (agent skill) |
+| **Pipeline Auditor** | CI/CD and GitOps pipeline audit (agent skill) |
+| **Compliance Control Mapper** | Map to NIST 800-53 (agent skill + prompt) |
+| **SBOM / Provenance Reviewer** | Supply chain posture: SBOM, attestation, signing (agent skill) |
 | **FedRAMP/NIST prompt** | Compliance-specific evaluation (prompt) |
 
 ### 4. Supply Chain Security
@@ -310,25 +310,28 @@ curl -X POST http://localhost:8000/api/v1/evaluate \
   -d '{"tool_name": "Trivy", "tool_description": "Container scanner"}'
 ```
 
-### MCP (Cursor / Claude Desktop)
+### MCP (Claude Desktop / VS Code / other clients)
 
-The MCP server exposes `evaluate_tool` and `compare_tools`. Configure `.cursor/mcp.json` (included). Reload Cursor to use.
+The MCP server exposes `evaluate_tool` and `compare_tools` over stdio. Add a server entry in your MCP client configuration that runs:
 
 ```bash
 uv run python -m tool_evaluation_agent.mcp_server
 ```
 
+Reload the client after changing MCP settings. Paths and JSON format depend on the client (see its documentation).
+
 ### Skills
 
-Copy skills from `skills/` to `~/.cursor/skills/`:
+Copy skills from `skills/` to your user skills directory (for example `~/.agent/skills/`):
 
 ```bash
-cp -r skills/pipeline-auditor ~/.cursor/skills/
-cp -r skills/compliance-control-mapper ~/.cursor/skills/
-cp -r skills/sbom-provenance-reviewer ~/.cursor/skills/
+mkdir -p ~/.agent/skills
+cp -r skills/pipeline-auditor ~/.agent/skills/
+cp -r skills/compliance-control-mapper ~/.agent/skills/
+cp -r skills/sbom-provenance-reviewer ~/.agent/skills/
 ```
 
-See [skills/README.md](skills/README.md) for installation and [docs/CURSOR-SETUP.md](docs/CURSOR-SETUP.md) for full Cursor integration.
+See [skills/README.md](skills/README.md) for installation and [docs/IDE-SETUP.md](docs/IDE-SETUP.md) for how skills fit with MCP and project practices.
 
 ---
 
@@ -336,13 +339,10 @@ See [skills/README.md](skills/README.md) for installation and [docs/CURSOR-SETUP
 
 ```
 devsecops-tool-eval-agent/
-├── .cursor/
-│   ├── mcp.json                    # MCP server config
-│   └── rules/gitops-practices.mdc  # GitOps rule (always applied)
 ├── docs/
 │   ├── GITOPS-ALIGNMENT.md         # GitOps alignment
 │   ├── DEPLOYMENT.md               # K8s deployment
-│   ├── CURSOR-SETUP.md             # Cursor skills and rules
+│   ├── IDE-SETUP.md                # Skills and MCP usage notes
 │   ├── SKILLS-AND-COMPETENCIES.md  # Competency model
 │   └── COMPLIANCE-CONTROL-MAP.md   # NIST 800-53 mapping
 ├── examples/                       # Sample reports
@@ -355,7 +355,7 @@ devsecops-tool-eval-agent/
 │   ├── In_House_Implementation_Executive_Summary_Prompt.md
 │   ├── FedRAMP_NIST_FISMA_Compliance_Evaluation_Prompt.md
 │   └── Compliance_Control_Mapper_Prompt.md
-├── skills/                         # Cursor skills (copy to ~/.cursor/skills/)
+├── skills/                         # Agent skills (copy to user skills dir)
 │   ├── README.md
 │   ├── pipeline-auditor/
 │   ├── compliance-control-mapper/

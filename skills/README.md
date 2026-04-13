@@ -1,34 +1,25 @@
-# Evaluation Skills
+# Skills (reference copies)
 
-Cursor skills for AI-assisted evaluation workflows. Copy these to `~/.cursor/skills/` to use with Cursor.
+Agent skills for AI-assisted evaluation workflows. Copy these to your user skills directory (e.g. `~/.agent/skills/` — exact path depends on your AI coding assistant).
 
-## Skills in this repo
-
-| Skill | Purpose |
-|-------|---------|
-| **pipeline-auditor** | Evaluate CI/CD pipelines, GitOps configs, and deployment workflows for security and compliance |
-| **compliance-control-mapper** | Map tool or pipeline capabilities to NIST 800-53 control families |
-| **sbom-provenance-reviewer** | Evaluate supply chain posture: SBOM, provenance, attestation, signing |
-
-## Installation
+## Quick copy
 
 ```bash
-# Copy a skill to your Cursor skills directory
-cp -r skills/pipeline-auditor ~/.cursor/skills/
-cp -r skills/compliance-control-mapper ~/.cursor/skills/
-cp -r skills/sbom-provenance-reviewer ~/.cursor/skills/
+# Example: Linux/macOS
+mkdir -p ~/.agent/skills
+cp -r skills/pipeline-auditor ~/.agent/skills/
+cp -r skills/compliance-control-mapper ~/.agent/skills/
+cp -r skills/sbom-provenance-reviewer ~/.agent/skills/
 
-# Reload Cursor to pick up new skills
+# Reload your editor or assistant so it picks up new skills
 ```
-
-On Windows (PowerShell):
 
 ```powershell
-Copy-Item -Recurse skills\pipeline-auditor $env:USERPROFILE\.cursor\skills\
-Copy-Item -Recurse skills\compliance-control-mapper $env:USERPROFILE\.cursor\skills\
-Copy-Item -Recurse skills\sbom-provenance-reviewer $env:USERPROFILE\.cursor\skills\
+# Example: Windows (PowerShell)
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.agent\skills" | Out-Null
+Copy-Item -Recurse skills\pipeline-auditor "$env:USERPROFILE\.agent\skills\"
+Copy-Item -Recurse skills\compliance-control-mapper "$env:USERPROFILE\.agent\skills\"
+Copy-Item -Recurse skills\sbom-provenance-reviewer "$env:USERPROFILE\.agent\skills\"
 ```
 
-## Companion skills (personal)
-
-Tool Evaluator and Security Evaluator are documented in [docs/CURSOR-SETUP.md](../docs/CURSOR-SETUP.md). They live in `~/.cursor/skills/` and work alongside this project's MCP tools.
+Tool Evaluator and Security Evaluator are documented in [docs/IDE-SETUP.md](../docs/IDE-SETUP.md). They typically live alongside your assistant’s global skills and work with this project’s MCP tools.

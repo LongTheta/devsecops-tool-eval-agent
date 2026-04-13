@@ -138,13 +138,13 @@ spec:
 
 ---
 
-## 7. MCP (Local / Cursor)
+## 7. MCP (local / desktop clients)
 
-For local use with Cursor or other MCP clients, the MCP server runs over stdio. Configure `.cursor/mcp.json` (included in the repo). The server loads `OPENAI_API_KEY` from `.env` via dotenv. No Kubernetes deployment is needed for MCP; it runs as a subprocess when Cursor invokes the tools.
+For local use with MCP-compatible clients, the server runs over stdio. Configure your client to launch `uv run python -m tool_evaluation_agent.mcp_server` (see client documentation for JSON layout). The server loads `OPENAI_API_KEY` from `.env` via dotenv. No Kubernetes deployment is needed for MCP; it runs as a subprocess when the client invokes the tools.
 
 ---
 
 ## 8. References
 
 - [docs/GITOPS-ALIGNMENT.md](GITOPS-ALIGNMENT.md) – How this repo aligns with GitOps principles.
-- [docs/CURSOR-SETUP.md](CURSOR-SETUP.md) – Cursor skills, rules, and MCP integration.
+- [docs/IDE-SETUP.md](IDE-SETUP.md) – Skills, practices, and MCP usage notes.

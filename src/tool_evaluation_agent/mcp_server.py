@@ -201,7 +201,7 @@ async def compare_tools(
 
 
 def main() -> None:
-    """Run the MCP server over stdio (for Cursor and other MCP clients)."""
+    """Run the MCP server over stdio (for MCP-compatible clients)."""
     mcp.run(transport="stdio")
 
 

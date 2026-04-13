@@ -159,7 +159,7 @@ async def execute_full_evaluation_workflow(
 
 ### Goal
 
-Allow agents (Cursor, Claude, etc.) to query SBOM posture programmatically via MCP. Input: SBOM file or artifact reference. Output: risk summary, missing components, vulnerability exposure, provenance gaps.
+Allow agents (Claude, VS Code MCP, etc.) to query SBOM posture programmatically via MCP. Input: SBOM file or artifact reference. Output: risk summary, missing components, vulnerability exposure, provenance gaps.
 
 ### Purpose
 
@@ -192,7 +192,7 @@ Allow agents (Cursor, Claude, etc.) to query SBOM posture programmatically via M
 - Optionally call grype/Trivy for vuln data if available in environment
 - Return structured output compatible with MCP tool response
 
-### How Cursor / MCP Agents Would Call It
+### How MCP agents would call it
 
 ```
 Tool: evaluate_sbom

@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "devsecops-tool-eval": {
-      "command": "uv",
-      "args": ["run", "python", "-m", "tool_evaluation_agent.mcp_server"],
-      "env": {}
-    }
-  }
-}

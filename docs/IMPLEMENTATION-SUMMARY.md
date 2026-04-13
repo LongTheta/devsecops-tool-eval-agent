@@ -8,7 +8,7 @@ High-impact improvements implemented to strengthen the repo from an engineering,
 
 | File | Purpose |
 |------|---------|
-| `skills/sbom-provenance-reviewer/SKILL.md` | SBOM/Provenance Reviewer Cursor skill |
+| `skills/sbom-provenance-reviewer/SKILL.md` | SBOM/Provenance Reviewer agent skill |
 | `skills/sbom-provenance-reviewer/prompt-template.md` | Invocation template |
 | `skills/sbom-provenance-reviewer/reference.md` | Supply chain evaluation criteria |
 | `examples/README.md` | Sample reports index |

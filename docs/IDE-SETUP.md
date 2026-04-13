@@ -1,31 +1,20 @@
-# Cursor Setup: Skills and Rules
+# IDE setup: skills and conventions
 
-This project is designed to work with Cursor’s MCP tools, rules, and skills. This document describes the rules and companion skills used for tool evaluation workflows.
+This project works with MCP tools, optional project rules, and companion skills for tool evaluation workflows. This document describes those conventions and where skills typically live.
 
 For the DevSecOps + AI competency model, skill roadmap, and improvement guide, see **[SKILLS-AND-COMPETENCIES.md](SKILLS-AND-COMPETENCIES.md)**.
 
 ---
 
-## 1. Project Rules
+## 1. Project practices
 
-Rules in `.cursor/rules/` apply when editing this project.
-
-### GitOps Practices (`gitops-practices.mdc`)
-
-**Always applied** when editing this repo. It enforces:
-
-| Principle | Behavior |
-|-----------|----------|
-| **Config in Git** | Keep prompt content under `prompts/`; load from files, not inline strings. Document new env in `.env.example` and `docs/DEPLOYMENT.md`. |
-| **Secrets separation** | Never commit API keys or tokens. Use `.env` locally and Kubernetes Secret in deployment. |
-| **Traceability** | Preserve evaluation IDs and artifact paths (`evaluations/<evaluation_id>/`); include timestamps for audit. |
-| **References** | See `docs/GITOPS-ALIGNMENT.md` and `docs/DEPLOYMENT.md` for details. |
+When editing this repository, follow the GitOps-oriented practices documented in **[GITOPS-ALIGNMENT.md](GITOPS-ALIGNMENT.md)** and **[DEPLOYMENT.md](DEPLOYMENT.md)** (config in Git, secrets separation, traceability).
 
 ---
 
-## 2. Companion Skills
+## 2. Companion skills
 
-These skills live in your personal Cursor skills directory (`~/.cursor/skills/`) and work alongside this project’s MCP tools and prompts.
+Companion skills usually live in your user or project skills directory (location depends on your AI coding assistant). They work alongside this project’s MCP tools and prompts.
 
 ### Tool Evaluator (`tool-evaluator`)
 
@@ -47,7 +36,7 @@ Evaluates tools, platforms, libraries, MCP servers, SaaS products, CLIs, AI agen
 
 **Output:** Summary, best-fit use cases, scorecard (1–10), data hydration assessment, strengths, weaknesses, security/compliance considerations, recommendation, next steps.
 
-**Location:** `~/.cursor/skills/tool-evaluator/` (SKILL.md, prompt-template.md, reference.md)
+**Location:** Install per your assistant’s documentation (often a user-level `skills/` tree); filenames follow each skill’s `SKILL.md` layout.
 
 ---
 
@@ -63,7 +52,7 @@ Evaluates CI/CD pipelines, GitLab pipelines, GitHub Actions, Argo CD/Flux config
 
 **Output:** Summary, strengths, weaknesses, risks, compliance concerns, remediations, verdict.
 
-**Location:** `skills/pipeline-auditor/` (in repo); copy to `~/.cursor/skills/`
+**Location:** `skills/pipeline-auditor/` (in repo); copy into your skills location as needed.
 
 ---
 
@@ -85,7 +74,7 @@ Evaluates software supply chain posture for pipelines, images, builds, and depen
 
 **Output:** Summary, Supply Chain Scorecard (1–10), strengths, gaps, compliance considerations, mitigations, recommendation, next steps.
 
-**Location:** `skills/sbom-provenance-reviewer/` (in repo); copy to `~/.cursor/skills/`
+**Location:** `skills/sbom-provenance-reviewer/` (in repo); copy into your skills location as needed.
 
 **Use when you ask to:**
 - Map a tool or pipeline to NIST 800-53 controls
@@ -94,7 +83,7 @@ Evaluates software supply chain posture for pipelines, images, builds, and depen
 
 **Output:** Control family mapping, capability-to-control mapping, gaps, FedRAMP/FISMA considerations.
 
-**Location:** `skills/compliance-control-mapper/` (in repo); copy to `~/.cursor/skills/`
+**Location:** `skills/compliance-control-mapper/` (in repo); copy into your skills location as needed.
 
 ---
 
@@ -115,11 +104,11 @@ Evaluates tools, architectures, code changes, CI/CD workflows, GitOps platforms,
 
 **Output:** Security summary, threat/risk areas, scorecard, strengths, risks/gaps, compliance considerations, mitigations, operational considerations, recommendation, next validation steps.
 
-**Location:** `~/.cursor/skills/security-evaluator/` (SKILL.md, prompt-template.md)
+**Location:** Install per your assistant’s documentation (`SKILL.md`, `prompt-template.md`, etc.).
 
 ---
 
-## 3. How They Work Together
+## 3. How they work together
 
 | Component | Role |
 |-----------|------|
@@ -127,27 +116,23 @@ Evaluates tools, architectures, code changes, CI/CD workflows, GitOps platforms,
 | **Project prompts** (`prompts/*.md`) | Define evaluation criteria for the MCP/API workflow. |
 | **Tool Evaluator skill** | Guides ad-hoc evaluations in chat: broader adoption fit, data hydration, integration burden. |
 | **Security Evaluator skill** | Guides security-focused evaluations: threats, mitigations, FedRAMP/NIST/FISMA. |
-| **GitOps Practices rule** | Keeps edits aligned with config-in-Git, secrets separation, and traceability. |
+| **GitOps practices** | Keeps edits aligned with config-in-Git, secrets separation, and traceability. |
 
 **Typical flow:**
 - For **structured, automated evaluations** (grade, verdict, artifacts): use the MCP tools or API.
-- For **ad-hoc adoption or security assessments** in chat: ask Cursor to evaluate a tool; the Tool Evaluator or Security Evaluator skill will apply.
+- For **ad-hoc adoption or security assessments** in chat: ask your assistant to evaluate a tool; the Tool Evaluator or Security Evaluator skill will apply.
 - For **compliance-specific evaluations**: use the FedRAMP/NIST/FISMA prompt in `prompts/` or the Security Evaluator skill’s compliance variant.
 
 ---
 
-## 4. Installing the Skills
+## 4. Installing the skills
 
-Skills are stored in your personal Cursor skills directory. If they are not already present:
-
-1. Create `~/.cursor/skills/tool-evaluator/` and `~/.cursor/skills/security-evaluator/`.
+1. Create the skill directories your environment expects (see your tool’s docs for the user skills path).
 2. Add `SKILL.md`, `prompt-template.md`, and `reference.md` (for tool-evaluator) per the skill structure.
-3. Reload Cursor so it picks up the new skills.
-
-Skills created via Cursor’s create-skill flow are placed in `~/.cursor/skills/` by default.
+3. Reload the editor or assistant so it picks up the new skills.
 
 ---
 
-## 5. Skill Roadmap
+## 5. Skill roadmap
 
 Pipeline Auditor, Compliance Control Mapper, and SBOM/Provenance Reviewer are implemented in `skills/`. See [SKILLS-AND-COMPETENCIES.md](SKILLS-AND-COMPETENCIES.md) for the full competency model.

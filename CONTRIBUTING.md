@@ -4,17 +4,16 @@ Thanks for your interest in the DevSecOps Tool Evaluation Agent. This guide help
 
 ## Project Purpose
 
-This repo is an **AI-assisted engineering evaluation framework for tools, pipelines, and compliance-aware platform decisions.** It provides structured evaluation workflows, Cursor skills, and prompts for tool adoption, pipeline auditing, compliance mapping, and supply chain review.
+This repo is an **AI-assisted engineering evaluation framework for tools, pipelines, and compliance-aware platform decisions.** It provides structured evaluation workflows, optional agent skills, and prompts for tool adoption, pipeline auditing, compliance mapping, and supply chain review.
 
 ## Repo Structure
 
 ```
 devsecops-tool-eval-agent/
-├── .cursor/           # MCP config, rules
 ├── docs/               # Alignment, deployment, setup
 ├── examples/           # Sample reports
 ├── prompts/            # Prompt templates (config in Git)
-├── skills/             # Cursor skills (copy to ~/.cursor/skills/)
+├── skills/             # Agent skills (copy to user skills directory)
 ├── src/tool_evaluation_agent/
 │   ├── agent.py       # Pydantic AI agents
 │   ├── api.py         # FastAPI
@@ -54,7 +53,7 @@ Tests cover models, config, security validation, and prompt loading. CI runs on 
    - `reference.md` — Criteria reference (optional)
 2. Follow the structure of `skills/pipeline-auditor/` or `skills/compliance-control-mapper/`.
 3. Update `skills/README.md` with the new skill.
-4. Update `docs/CURSOR-SETUP.md` and `docs/SKILLS-AND-COMPETENCIES.md`.
+4. Update `docs/IDE-SETUP.md` and `docs/SKILLS-AND-COMPETENCIES.md`.
 
 ## Updating Prompts or Docs
 

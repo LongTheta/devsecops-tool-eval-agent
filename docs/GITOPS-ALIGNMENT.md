@@ -39,7 +39,7 @@ This project applies GitOps principles to keep configuration in Git, support tra
 
 - **Deployments**: When running in Kubernetes or a GitOps-managed environment, use ConfigMaps for non-sensitive config and Secrets for credentials. See [DEPLOYMENT.md](DEPLOYMENT.md).
 - **Branch strategy**: If evaluation outputs are committed to Git, follow your org’s branch structure and use a dedicated path or branch (e.g. `evaluations/` or `reports/`) so they don’t mix with application config.
-- **MCP / AI integration**: This agent can be exposed as an MCP server or backend for AI-assisted development (e.g. Cursor, GitHub Copilot), providing tool-evaluation insights alongside deployment data.
+- **MCP / AI integration**: This agent can be exposed as an MCP server or backend for AI-assisted development (e.g. GitHub Copilot, Claude), providing tool-evaluation insights alongside deployment data.
 
 ---
 
@@ -63,9 +63,9 @@ This project applies GitOps principles to keep configuration in Git, support tra
 
 ---
 
-## 7. Cursor Integration
+## 7. AI-assisted development
 
-When editing this project in Cursor:
+When using this project with an AI coding assistant:
 
-- **GitOps Practices rule** (`.cursor/rules/gitops-practices.mdc`) is always applied and reinforces the practices above.
-- **Companion skills** (Tool Evaluator, Security Evaluator) support ad-hoc evaluations in chat. See [CURSOR-SETUP.md](CURSOR-SETUP.md) for details.
+- Follow the GitOps practices in this document (config in Git, secrets separation, traceability).
+- **Companion skills** (Tool Evaluator, Security Evaluator) support ad-hoc evaluations in chat when installed per your environment. See [IDE-SETUP.md](IDE-SETUP.md) for details.
